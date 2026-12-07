@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store — Biscota</title>
+  <meta name="description" content="Apps by Biscota, on the App Store and Google Play.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo-black.svg" alt="">
+        Biscota
+      </a>
+      <nav class="nav">
+        <a href="index.html#services">Services</a>
+        <a href="store.html" aria-current="page">Store</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Store</h1>
+        <p>Our apps. Pick one, or take the whole box.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <!-- Cards are rendered from the list in store.js -->
+      <div class="products" id="products"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo-white.svg" alt="">
+        Biscota
+      </a>
+      <nav class="footer-links">
+        <a href="about.html">About us</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+      <small>© <span id="year">2026</span> Biscota</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="store.js"></script>
+</body>
+</html>
