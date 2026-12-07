@@ -345,22 +345,64 @@ a { color: inherit; }
   color: #a3a3a3;
 }
 
+.product-media {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.product-media img { max-width: 62%; max-height: 52px; display: block; }
+.product-media.light { background: var(--soft); }
+.product-media.dark { background: var(--black); border-bottom-color: var(--black); }
+
+.product-media.soon { background: var(--white); color: #a3a3a3; font-size: 15px; }
+.product-media.soon img { width: 26px; height: 26px; opacity: 0.25; }
+
+.media-link { display: block; }
+.product h2 a { text-decoration: none; }
+.product h2 a:hover { text-decoration: underline; }
+
+.visit {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--gray);
+  text-decoration: none;
+}
+
+.visit:hover { color: var(--black); }
+
 .status {
   display: flex;
+  align-items: center;
   gap: 10px;
   padding: 14px 28px;
   background: var(--soft);
-  font-size: 13px;
-  color: var(--gray);
+  font-size: 14px;
+  color: var(--black);
 }
 
 .status .dot {
   flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  margin-top: 6px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--black);
+  background: #a3a3a3;
+}
+
+.status .dot.ok { background: #22c55e; animation: blink 2.4s ease-in-out infinite; }
+.status .dot.busy { background: #f59e0b; animation: blink 2.4s ease-in-out infinite; }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status .dot { animation: none !important; }
 }
 
 /* ---------- Footer (inverted: shows the white logo) ---------- */

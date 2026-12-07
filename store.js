@@ -1,32 +1,54 @@
 // Store products. Edit this list to add, remove or change apps.
-// appStore / playStore: the store URL, or "" if the app isn't there yet ("Coming soon").
-// PLACEHOLDERS: replace with the real apps.
+//
+// url        website the card links to ("" for none)
+// image      logo shown at the top of the card ("" shows a "Coming soon" panel)
+// imageBg    "light" for dark logos, "dark" for white logos
+// appStore / playStore   the store URL, or "" for "Coming soon"
+// status     { level: "ok" (green) | "busy" (orange) | "dev" (gray), text: "..." }
 var PRODUCTS = [
   {
-    title: 'Biscota Book',
-    desc: 'Appointments and bookings for small businesses.',
-    tags: ['Services', 'Scheduling'],
-    appStore: '#',
-    playStore: '#'
+    title: 'EuroTrade',
+    url: 'https://eurotrade.mk',
+    desc: 'European car marketplace. Buy, sell, check vehicle history, calculate import costs and arrange transport.',
+    tags: ['Automotive', 'Marketplace'],
+    image: 'images/products/eurotrade.svg',
+    imageBg: 'light',
+    appStore: '',
+    playStore: '',
+    status: { level: 'ok', text: 'Operational' }
   },
   {
-    title: 'Biscota Stock',
-    desc: 'Track inventory across shops and warehouses.',
-    tags: ['Retail', 'Logistics'],
-    appStore: '#',
-    playStore: '#'
+    title: 'HostBuzz',
+    url: 'https://hostbuzz.app',
+    desc: 'Reservations management for restaurants and properties, synced with Google, Booking.com and Airbnb.',
+    tags: ['Hospitality', 'Reservations'],
+    image: 'images/products/hostbuzz.png',
+    imageBg: 'dark',
+    appStore: '',
+    playStore: '',
+    status: { level: 'busy', text: 'Operational (light load)' }
   },
   {
-    title: 'Biscota Table',
-    desc: 'Orders and table management for restaurants.',
-    tags: ['Hospitality', 'Food & drink'],
-    appStore: '#',
-    playStore: ''
+    title: 'AI Tool',
+    url: '',
+    desc: 'A new AI product for businesses. Still in the oven.',
+    tags: ['Artificial intelligence'],
+    image: '',
+    appStore: '',
+    playStore: '',
+    status: { level: 'dev', text: 'In development' }
+  },
+  {
+    title: 'Healthcare',
+    url: '',
+    desc: 'A new product for the health industry. Still in the oven.',
+    tags: ['Healthcare'],
+    image: '',
+    appStore: '',
+    playStore: '',
+    status: { level: 'dev', text: 'In development' }
   }
 ];
-
-// Shown under every app.
-var STATUS_TEXT = 'Operational and responsive. Load peaks around midday, 11:00â€“14:00 (UTC+1).';
 
 (function () {
   var list = document.getElementById('products');
@@ -46,6 +68,11 @@ var STATUS_TEXT = 'Operational and responsive. Load peaks around midday, 11:00â€
     return d.innerHTML;
   }
 
+  function link(url, inner, cls) {
+    if (!url) return inner;
+    return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(url) + '" target="_blank" rel="noopener">' + inner + '</a>';
+  }
+
   function storeBadge(key, url) {
     var st = STORES[key];
     var inner = st.logo + '<span><small>' + (url ? st.small : 'Coming soon to') + '</small>' + st.name + '</span>';
@@ -53,19 +80,33 @@ var STATUS_TEXT = 'Operational and responsive. Load peaks around midday, 11:00â€
     return '<a class="store-badge" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + st.small + ' ' + st.name + '">' + inner + '</a>';
   }
 
+  function media(p) {
+    if (!p.image) {
+      return '<div class="product-media soon"><img src="images/logo-black.svg" alt=""><span>Coming soon</span></div>';
+    }
+    var img = '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '">';
+    return link(p.url, '<div class="product-media ' + (p.imageBg === 'dark' ? 'dark' : 'light') + '">' + img + '</div>', 'media-link');
+  }
+
+  function host(url) {
+    return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  }
+
   list.innerHTML = PRODUCTS.map(function (p) {
     return (
       '<article class="product">' +
+        media(p) +
         '<div class="product-body">' +
-          '<h2>' + esc(p.title) + '</h2>' +
+          '<h2>' + link(p.url, esc(p.title)) + '</h2>' +
           (p.desc ? '<p class="desc">' + esc(p.desc) + '</p>' : '') +
           '<ul class="tags">' + p.tags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
           '<div class="stores">' +
             storeBadge('apple', p.appStore) +
             storeBadge('google', p.playStore) +
           '</div>' +
+          (p.url ? link(p.url, esc(host(p.url)) + ' â†—', 'visit') : '') +
         '</div>' +
-        '<p class="status"><span class="dot"></span>' + esc(STATUS_TEXT) + '</p>' +
+        '<p class="status"><span class="dot ' + esc(p.status.level) + '"></span>' + esc(p.status.text) + '</p>' +
       '</article>'
     );
   }).join('');
