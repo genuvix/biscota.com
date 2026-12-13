@@ -31,6 +31,8 @@ main { flex: 1; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
 a { color: inherit; }
+[hidden] { display: none !important; }
+
 ::selection { background: var(--black); color: var(--white); }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
@@ -99,8 +101,43 @@ a { color: inherit; }
 /* ---------- Hero ---------- */
 
 .hero {
+  position: relative;
+  overflow: hidden;
   padding: 120px 0 130px;
   text-align: center;
+}
+
+/* Load animation. Each bar is white with mix-blend-mode: difference, so over the white page
+   it shows as black and turns the black text and buttons under it white. */
+.hero-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-sweep span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  background: #fff;
+  mix-blend-mode: difference;
+  animation: hero-sweep 0.9s cubic-bezier(0.7, 0, 0.25, 1) both;
+}
+
+.hero-sweep span:nth-child(1) { width: 90px;  animation-delay: 0.10s; }
+.hero-sweep span:nth-child(2) { width: 36px;  animation-delay: 0.16s; }
+.hero-sweep span:nth-child(3) { width: 160px; animation-delay: 0.22s; }
+.hero-sweep span:nth-child(4) { width: 22px;  animation-delay: 0.30s; }
+.hero-sweep span:nth-child(5) { width: 64px;  animation-delay: 0.36s; }
+
+@keyframes hero-sweep {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-100vw - 100%)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sweep { display: none; }
 }
 
 .pill {
@@ -158,23 +195,103 @@ a { color: inherit; }
 .services {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--line);
   border: 1px solid var(--line);
   border-radius: 20px;
   overflow: hidden;
 }
 
+/* Dividers are borders on the boxes, so they move with each box when it pops in */
 .service {
   background: var(--white);
   padding: 32px 28px 36px;
 }
+.service + .service { border-left: 1px solid var(--line); }
+
+/* Pop-in when a box scrolls into view (script.js adds .reveal to <html>, then .in to each box) */
+.reveal .service,
+.reveal .office {
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
+  transition-delay: var(--delay, 0s);
+}
+.reveal .service.in,
+.reveal .office.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .service,
+  .reveal .office { opacity: 1; transform: none; transition: none; }
+}
 
 .service .num { font-size: 13px; color: var(--gray); }
-.service h3 { font-size: 22px; margin: 40px 0 10px; }
+.service-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-top: 20px;
+  background: var(--soft);
+  border-radius: 14px;
+  /* One shared tone so the photos sit together: slightly muted colors */
+  filter: saturate(0.8) contrast(1.03);
+}
+.service h3 { font-size: 22px; margin: 28px 0 10px; }
 .service p { color: var(--gray); font-size: 16px; }
 
 /* ---------- Track record ---------- */
+
+/* Office photo: a wide crop of the top of a 3:2 photo */
+.office {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  margin: 0 0 64px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--soft);
+}
+
+/* The stage keeps the photo's own 3:2 shape, so the screen corners stay put */
+.office-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+
+.office-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: saturate(0.8) contrast(1.03);
+}
+
+/* The TV picture, angled onto the screen by script.js */
+.tv-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 480px;
+  height: 270px;
+  transform-origin: 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #f2f2f2;
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 45%),
+    radial-gradient(ellipse at center, #1f1f1f 0%, #0c0c0c 75%);
+  visibility: hidden;
+}
+.tv-screen.on { visibility: visible; }
+.tv-screen img { width: 56px; height: 56px; display: block; }
 
 .stats {
   display: grid;
@@ -186,6 +303,7 @@ a { color: inherit; }
 .stat { border-top: 1.5px solid var(--black); padding-top: 20px; }
 
 .stat dt {
+  font-variant-numeric: tabular-nums; /* digits keep their width while counting */
   font-size: clamp(44px, 5.5vw, 64px);
   font-weight: 600;
   letter-spacing: -0.04em;
@@ -261,6 +379,162 @@ a { color: inherit; }
 }
 
 .contact-details a:hover { text-decoration: underline; }
+
+.support-cta { margin-top: 24px; }
+
+.btn-sm { padding: 10px 18px; font-size: 14px; }
+
+/* ---------- Support request (support.html) ---------- */
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.page-head .eyebrow { margin: 0 0 14px; font-size: 13px; }
+
+.support-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 48px;
+  align-items: start;
+  padding-bottom: 120px;
+}
+
+.support-form { display: grid; gap: 24px; }
+.support-form .field { align-content: start; }
+
+.form-block {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  min-width: 0;
+}
+
+.form-block legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  margin-left: -8px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.form-block .step {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray);
+  font-variant-numeric: tabular-nums;
+}
+
+.field .label em { font-style: normal; color: var(--gray); }
+.field .hint { font-size: 13px; color: var(--gray); }
+
+.field select {
+  width: 100%;
+  padding: 13px 44px 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230a0a0a' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;
+  font: 16px/1.4 var(--sans);
+  color: var(--black);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.field select:focus { outline: none; border-color: var(--black); }
+
+.code-input {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important;
+  font-size: 18px !important;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.code-input::placeholder { color: #c4c4c4; }
+
+/* Priority: four selectable tiles */
+.priority {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.priority label { position: relative; cursor: pointer; }
+.priority input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.field .priority span {
+  display: block;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--gray);
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.priority b { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; color: var(--black); }
+.priority label:hover span { border-color: #bdbdbd; }
+.priority input:focus-visible + span { outline: 2px solid var(--black); outline-offset: 2px; }
+.field .priority input:checked + span { border-color: var(--black); background: var(--black); color: #bdbdbd; }
+.priority input:checked + span b { color: var(--white); }
+
+.confirm {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 14px;
+  color: #3a3a3a;
+  cursor: pointer;
+}
+.confirm input { width: 18px; height: 18px; margin: 1px 0 0; flex-shrink: 0; accent-color: var(--black); }
+.confirm.invalid { border-color: #c4302b; }
+
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.support-form .btn { cursor: pointer; }
+.support-form .btn:disabled { opacity: 0.5; cursor: default; }
+.form-actions .form-status { margin: 0; }
+
+.ticket {
+  padding: 40px;
+  border: 1px solid var(--black);
+  border-radius: 20px;
+}
+.ticket:focus { outline: none; }
+.ticket h2 { margin: 10px 0 12px; font-size: clamp(26px, 3.5vw, 36px); letter-spacing: -0.02em; }
+.ticket h2 span { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.8em; letter-spacing: 0; }
+.ticket p:not(.eyebrow) { color: var(--gray); margin-bottom: 28px; max-width: 520px; }
+
+.support-aside { display: grid; gap: 16px; position: sticky; top: 96px; }
+.aside-block { padding: 24px; border-radius: 20px; background: var(--soft); font-size: 14px; color: #3a3a3a; }
+.aside-block h2 { font-size: 15px; letter-spacing: -0.01em; margin-bottom: 12px; color: var(--black); }
+.aside-block ul { margin: 0; padding-left: 18px; }
+.aside-block li { margin-bottom: 6px; }
+.aside-block dl { margin: 0; }
+.aside-block dt { font-weight: 600; color: var(--black); }
+.aside-block dd { margin: 2px 0 10px; }
+.aside-block dd:last-child { margin-bottom: 0; }
+.aside-block a { color: var(--black); }
+
+@media (max-width: 900px) {
+  .support-layout { grid-template-columns: 1fr; }
+  .support-aside { position: static; }
+  .priority { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .form-block { padding: 22px 18px; }
+  .ticket { padding: 28px 22px; }
+}
 
 /* ---------- Store ---------- */
 
@@ -471,6 +745,8 @@ a { color: inherit; }
 
 @media (max-width: 900px) {
   .services { grid-template-columns: repeat(2, 1fr); }
+  .service:nth-child(3) { border-left: 0; }
+  .service:nth-child(n+3) { border-top: 1px solid var(--line); }
   .stats { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
 }
 
@@ -480,5 +756,8 @@ a { color: inherit; }
   .section { padding: 72px 0; }
   .products { grid-template-columns: 1fr; }
   .services { grid-template-columns: 1fr; }
+  .service + .service { border-left: 0; border-top: 1px solid var(--line); }
+  .office { aspect-ratio: 4 / 3; margin-bottom: 48px; }
+  .office-stage { width: auto; height: 100%; }
   .field-row { grid-template-columns: 1fr; }
 }

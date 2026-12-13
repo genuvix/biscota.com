@@ -47,6 +47,16 @@ var PRODUCTS = [
     appStore: '',
     playStore: '',
     status: { level: 'dev', text: 'In development' }
+  },
+  {
+    title: 'Enterprise',
+    url: '',
+    desc: 'A platform for larger organizations: single sign-on, roles and permissions, audit logs and dedicated support. Still in the oven.',
+    tags: ['Enterprise', 'B2B'],
+    image: '',
+    appStore: '',
+    playStore: '',
+    status: { level: 'dev', text: 'In development' }
   }
 ];
 

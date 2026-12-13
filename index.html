@@ -44,6 +44,10 @@
           <a class="btn btn-ghost" href="#services">Services</a>
         </div>
       </div>
+      <!-- Load animation: black bars sweep right to left and turn what they cover white -->
+      <div class="hero-sweep" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
     </section>
 
     <section id="services" class="section">
@@ -55,21 +59,25 @@
         <div class="services">
           <div class="service">
             <span class="num">01</span>
+            <img class="service-art" src="https://images.unsplash.com/photo-1622782914767-404fb9ab3f57?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=75" srcset="https://images.unsplash.com/photo-1622782914767-404fb9ab3f57?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=75 480w, https://images.unsplash.com/photo-1622782914767-404fb9ab3f57?auto=format&amp;fit=crop&amp;w=960&amp;h=720&amp;q=75 960w" sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 240px" alt="A hand holding a phone with an app open" width="640" height="480" loading="lazy">
             <h3>Mobile apps</h3>
             <p>iOS and Android apps, from idea to the store.</p>
           </div>
           <div class="service">
             <span class="num">02</span>
+            <img class="service-art" src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&amp;fit=crop&amp;crop=top,right&amp;w=640&amp;h=480&amp;q=75" srcset="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&amp;fit=crop&amp;crop=top,right&amp;w=480&amp;h=360&amp;q=75 480w, https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&amp;fit=crop&amp;crop=top,right&amp;w=960&amp;h=720&amp;q=75 960w" sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 240px" alt="A desktop monitor with a web app open" width="640" height="480" loading="lazy">
             <h3>Web apps</h3>
             <p>Portals, dashboards and tools that work in any browser.</p>
           </div>
           <div class="service">
             <span class="num">03</span>
+            <img class="service-art" src="https://images.unsplash.com/photo-1639917714192-557a6143f788?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=75" srcset="https://images.unsplash.com/photo-1639917714192-557a6143f788?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=75 480w, https://images.unsplash.com/photo-1639917714192-557a6143f788?auto=format&amp;fit=crop&amp;w=960&amp;h=720&amp;q=75 960w" sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 240px" alt="A large monitor showing a live dashboard with charts and stats" width="640" height="480" loading="lazy">
             <h3>Integrations</h3>
             <p>Connect the systems you already use. Enter data once.</p>
           </div>
           <div class="service">
             <span class="num">04</span>
+            <img class="service-art" src="https://images.unsplash.com/photo-1613909207039-6b173b755cc1?auto=format&amp;fit=crop&amp;w=640&amp;h=480&amp;q=75" srcset="https://images.unsplash.com/photo-1613909207039-6b173b755cc1?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=75 480w, https://images.unsplash.com/photo-1613909207039-6b173b755cc1?auto=format&amp;fit=crop&amp;w=960&amp;h=720&amp;q=75 960w" sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 240px" alt="A person seen from behind, wearing headphones, working at a large monitor" width="640" height="480" loading="lazy">
             <h3>Support</h3>
             <p>Monitoring, updates and fixes, so it keeps running.</p>
           </div>
@@ -83,9 +91,21 @@
           <h2>Track record</h2>
           <p>Software in production, used every day.</p>
         </div>
+        <!-- Office photo. The Biscota logo is laid onto the TV screen by script.js;
+             data-screen holds the screen's corners (TL, TR, BR, BL) as fractions of the photo. -->
+        <figure class="office" role="img" aria-label="A meeting room with the Biscota logo on the wall TV">
+          <div class="office-stage" data-screen="[[0.1084,0.0893],[0.3741,0.1769],[0.3741,0.3791],[0.1138,0.3662]]">
+            <img class="office-photo" src="https://images.unsplash.com/photo-1661169399398-dd271af8f651?auto=format&amp;w=1600&amp;q=75" srcset="https://images.unsplash.com/photo-1661169399398-dd271af8f651?auto=format&amp;w=960&amp;q=75 960w, https://images.unsplash.com/photo-1661169399398-dd271af8f651?auto=format&amp;w=1600&amp;q=75 1600w, https://images.unsplash.com/photo-1661169399398-dd271af8f651?auto=format&amp;w=2400&amp;q=75 2400w" sizes="(max-width: 1120px) 100vw, 1072px" alt="" width="1600" height="1067" loading="lazy">
+            <div class="tv-screen" aria-hidden="true">
+              <img src="images/logo-white.svg" alt="">
+              <span>Biscota</span>
+            </div>
+          </div>
+        </figure>
+
         <!-- Update these numbers as they grow -->
         <dl class="stats">
-          <div class="stat"><dt>3</dt><dd>Products published</dd></div>
+          <div class="stat"><dt>2</dt><dd>Products published</dd></div>
           <div class="stat"><dt>2,000+</dt><dd>Active users</dd></div>
           <div class="stat"><dt>16</dt><dd>Projects completed</dd></div>
           <div class="stat"><dt>10</dt><dd>Clients served</dd></div>
@@ -123,6 +143,7 @@
           <a href="mailto:hello@biscota.com">hello@biscota.com</a>
           <a href="tel:+13074108496">+1 (307) 410-8496</a>
         </div>
+        <p class="support-cta"><a class="btn btn-ghost btn-sm" href="support.html">Contact support</a></p>
       </div>
     </section>
 
@@ -141,7 +162,7 @@
       </nav>
       <div class="footer-meta">
         <small>© <span id="year">2026</span> Biscota</small>
-        <address>75 E 3rd St, Ste 7, Sheridan, WY 82801</address>
+        <address>75 E 3rd St, Ste 7, Sheridan, WY 82801, United States</address>
       </div>
     </div>
   </footer>

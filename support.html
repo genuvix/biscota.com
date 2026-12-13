@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact support — Biscota</title>
+  <meta name="description" content="Open a support request for a Biscota product.">
+  <link rel="icon" href="favicon.ico?v=3" sizes="32x32">
+  <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo-black.svg" alt="">
+        Biscota
+      </a>
+      <nav class="nav">
+        <a href="index.html#services">Services</a>
+        <a href="store.html">Store</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">Customer support</p>
+        <h1>Support request</h1>
+        <p>For customers using a Biscota product. Each request is given a ticket reference and handled by our support team.</p>
+      </div>
+    </section>
+
+    <section class="wrap support-layout">
+
+      <div class="support-main">
+        <form class="support-form" id="support-form" novalidate>
+
+          <fieldset class="form-block">
+            <legend><span class="step">01</span>Product</legend>
+            <div class="field-row">
+              <label class="field">
+                <span class="label">Client ID <em>*</em></span>
+                <input class="code-input" type="text" name="client_id" maxlength="6" minlength="6" pattern="[A-Za-z0-9]{6}" placeholder="A1B2C3" autocomplete="off" spellcheck="false" required>
+                <small class="hint">6 letters or numbers. Find it in your welcome email or in the app under Settings, About.</small>
+              </label>
+              <label class="field">
+                <span class="label">Product <em>*</em></span>
+                <select name="product" required>
+                  <option value="">Select a product</option>
+                  <option>EuroTrade</option>
+                  <option>HostBuzz</option>
+                  <option>Custom project</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-block">
+            <legend><span class="step">02</span>Issue</legend>
+            <label class="field">
+              <span class="label">Issue type <em>*</em></span>
+              <select name="issue" required>
+                <option value="">Select the area affected</option>
+                <option>Authentication and sign-in</option>
+                <option>Account lockdown or suspended access</option>
+                <option>Password reset and two-factor verification</option>
+                <option>Email delivery and notifications</option>
+                <option>Dashboard and reporting</option>
+                <option>Payments and billing</option>
+                <option>Integrations and API</option>
+                <option>Data import, export and sync</option>
+                <option>Performance, outage or downtime</option>
+                <option>Mobile app (iOS or Android)</option>
+                <option>Security concern</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <div class="field">
+              <span class="label" id="priority-label">Priority <em>*</em></span>
+              <div class="priority" role="radiogroup" aria-labelledby="priority-label">
+                <label><input type="radio" name="priority" value="Low"><span><b>Low</b>Question or minor issue</span></label>
+                <label><input type="radio" name="priority" value="Normal" checked><span><b>Normal</b>Something is not working as expected</span></label>
+                <label><input type="radio" name="priority" value="High"><span><b>High</b>A key feature is unavailable</span></label>
+                <label><input type="radio" name="priority" value="Critical"><span><b>Critical</b>Service down or data at risk</span></label>
+              </div>
+            </div>
+
+            <label class="field">
+              <span class="label">Subject <em>*</em></span>
+              <input type="text" name="subject" maxlength="120" placeholder="Short summary of the issue" required>
+            </label>
+
+            <label class="field">
+              <span class="label">Description <em>*</em></span>
+              <textarea name="description" rows="6" placeholder="What happened, what you expected to happen, and any error message you saw." required></textarea>
+            </label>
+
+          </fieldset>
+
+          <label class="confirm">
+            <input type="checkbox" name="confirm" required>
+            <span>I confirm this request contains no passwords, card numbers or other secrets. Biscota will never ask for them.</span>
+          </label>
+
+          <!-- Spam trap: hidden from people, bots fill it in -->
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form-actions">
+            <button class="btn" type="submit">Submit request</button>
+            <p class="form-status" id="support-status" role="status"></p>
+          </div>
+        </form>
+
+        <div class="ticket" id="ticket" hidden tabindex="-1">
+          <p class="eyebrow">Request received</p>
+          <h2>Ticket <span id="ticket-ref"></span></h2>
+          <p>Keep this reference for any follow-up. We will contact you using the details on file for your Client ID, within two working days and sooner for critical issues.</p>
+          <a class="btn btn-ghost" href="index.html">Back to home</a>
+        </div>
+      </div>
+
+      <aside class="support-aside">
+        <div class="aside-block">
+          <h2>Before you submit</h2>
+          <ul>
+            <li>Send one issue per request.</li>
+            <li>Include the exact error message, if there is one.</li>
+            <li>Screenshots help: reply to our first email with them attached.</li>
+          </ul>
+        </div>
+        <div class="aside-block">
+          <h2>Priority levels</h2>
+          <dl>
+            <dt>Critical</dt><dd>The service is down for everyone, or data is lost or exposed.</dd>
+            <dt>High</dt><dd>A key feature is unavailable and there is no workaround.</dd>
+            <dt>Normal</dt><dd>Something is broken, but there is a workaround.</dd>
+            <dt>Low</dt><dd>Questions, requests and cosmetic issues.</dd>
+          </dl>
+        </div>
+        <div class="aside-block">
+          <h2>Other enquiries</h2>
+          <p>For new projects and general questions, use the <a href="index.html#contact">contact form</a> or write to <a href="mailto:hello@biscota.com">hello@biscota.com</a>.</p>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo-white.svg" alt="">
+        Biscota
+      </a>
+      <nav class="footer-links">
+        <a href="about.html">About us</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+      <div class="footer-meta">
+        <small>© <span id="year">2026</span> Biscota</small>
+        <address>75 E 3rd St, Ste 7, Sheridan, WY 82801, United States</address>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="support.js"></script>
+</body>
+</html>
