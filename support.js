@@ -7,18 +7,12 @@
 
   var status = document.getElementById('support-status');
   var button = form.querySelector('button[type="submit"]');
-  var code = form.client_id;
+  var clientName = form.client_name;
 
   function setStatus(text, isError) {
     status.textContent = text;
     status.classList.toggle('error', !!isError);
   }
-
-  // Client ID: capitals and digits only, 6 characters
-  code.addEventListener('input', function () {
-    var v = code.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-    if (v !== code.value) code.value = v;
-  });
 
   // Reference like BSC-261213-7K2Q (date, then 4 random characters)
   function ticketRef() {
@@ -32,7 +26,6 @@
   }
 
   function valid(el) {
-    if (el === code) return /^[A-Z0-9]{6}$/.test(el.value);
     if (el.type === 'checkbox') return el.checked;
     return el.checkValidity() && el.value.trim() !== '';
   }
@@ -47,9 +40,7 @@
       if (!ok && !firstInvalid) firstInvalid = el;
     });
     if (firstInvalid) {
-      setStatus(firstInvalid === code
-        ? 'The Client ID must be exactly 6 letters or numbers.'
-        : 'Please complete the required fields marked with *.', true);
+      setStatus('Please complete the required fields marked with *.', true);
       firstInvalid.focus();
       return;
     }
@@ -79,13 +70,13 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         ticket: ref,
-        client_id: code.value,
+        client_name: clientName.value.trim(),
         product: f.product.value,
         issue: f.issue.value,
         priority: priority,
         subject: f.subject.value.trim(),
         description: f.description.value.trim(),
-        _subject: 'Support ' + ref + ' [' + priority + '] ' + code.value + ' ' + f.product.value + ': ' + f.subject.value.trim(),
+        _subject: 'Support ' + ref + ' [' + priority + '] ' + clientName.value.trim() + ' ' + f.product.value + ': ' + f.subject.value.trim(),
         _template: 'table'
       })
     })
@@ -95,7 +86,7 @@
         done();
       })
       .catch(function () {
-        setStatus('Something went wrong. Please email us at ' + CONTACT_EMAIL + ' and mention your Client ID.', true);
+        setStatus('Something went wrong. Please email us at ' + CONTACT_EMAIL + ' and mention your name.', true);
       })
       .then(function () { button.disabled = false; });
   });

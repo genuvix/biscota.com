@@ -47,9 +47,8 @@
             <legend><span class="step">01</span>Product</legend>
             <div class="field-row">
               <label class="field">
-                <span class="label">Client ID <em>*</em></span>
-                <input class="code-input" type="text" name="client_id" maxlength="6" minlength="6" pattern="[A-Za-z0-9]{6}" placeholder="A1B2C3" autocomplete="off" spellcheck="false" required>
-                <small class="hint">6 letters or numbers. Find it in your welcome email or in the app under Settings, About.</small>
+                <span class="label">Client Name <em>*</em></span>
+                <input type="text" name="client_name" maxlength="120" autocomplete="organization" required>
               </label>
               <label class="field">
                 <span class="label">Product <em>*</em></span>
@@ -124,7 +123,7 @@
         <div class="ticket" id="ticket" hidden tabindex="-1">
           <p class="eyebrow">Request received</p>
           <h2>Ticket <span id="ticket-ref"></span></h2>
-          <p>Keep this reference for any follow-up. We will contact you using the details on file for your Client ID, within two working days and sooner for critical issues.</p>
+          <p>Keep this reference for any follow-up. We will contact you using the details on file for your account, within two working days and sooner for critical issues.</p>
           <a class="btn btn-ghost" href="/">Back to home</a>
         </div>
       </div>
